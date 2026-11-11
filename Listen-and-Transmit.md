@@ -1,0 +1,40 @@
+# Listen and Transmit
+
+For an account that has a callsign (see [[Per-user SIP Setup]]), the kiosk's **Listen** button places a call from the browser into the node.
+
+1. The browser asks for the microphone right away. If you refuse, you can still listen, but push-to-talk stays off.
+2. A toast confirms the direct call. The PTT bar appears if the account may transmit.
+3. **PTT:** hold the bar, or hold the Space bar. A press sends `*99` and a release sends `#`. These are app_rpt's phone-mode key and unkey commands.
+4. **Mute** only silences playback in your browser. It does not unlink you.
+5. Volume and the speaker picker work the same as in 1.x.
+
+You won't hear yourself while keyed. The node sends each call the conference audio minus that call's own voice.
+
+## Requirements
+
+- **HTTPS.** Browsers only allow microphone access and WebRTC on a secure page. Use `tx-spike/setup-https.sh` or any HTTPS front end (Tailscale Serve, Cloudflare Tunnel, a reverse proxy).
+- **UDP media.** The call's audio travels directly over UDP 10000-10100 to the node. An HTTPS-only tunnel carries the signaling but not the audio. Manager > TX Diagnostics checks this.
+
+## Fallback
+
+If the call can't connect, HenWen starts the 1.x stream instead and shows a toast saying so. Causes include registration failing, no ICE candidate, no confirmation in time, or no audio arriving after confirmation. If the call drops unexpectedly, HenWen retries once after 3 seconds. After two failures in a short window, the page stays on the stream until it is reloaded.
+
+Each case writes a line to the journal (`journalctl -u HenWen2 | grep sip-`):
+
+| Line | Meaning |
+|---|---|
+| `sip-connected` | the call was answered |
+| `sip-media ice=connected rx=… tx=…` | audio is flowing both ways |
+| `sip-fallback` / `sip-nomedia` | the call failed, and the 1.x stream took over |
+| `sip-stats` | periodic packet, loss and jitter figures |
+
+So far every connection has worked on STUN alone. TURN is only considered if `sip-fallback` lines start showing up.
+
+## Who doesn't get the call
+
+These accounts keep the 1.x Listen and Arm TX:
+
+- accounts with no callsign;
+- listen-only accounts (enforcing listen-only inside a call is still to come);
+- non-owners while a node lockout is active;
+- every account, until the owner has run the setup in [[Per-user SIP Setup]].
