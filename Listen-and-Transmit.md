@@ -8,6 +8,8 @@ For an account that has a callsign (see [[Per-user SIP Setup]]), the kiosk's **L
 4. **Mute** only silences playback in your browser. It does not unlink you.
 5. Volume and the speaker picker work the same as in 1.x.
 
+While you hold PTT, your row in Connected Nodes lights up for everyone watching the kiosk.
+
 You won't hear yourself while keyed. The node sends each call the conference audio minus that call's own voice.
 
 ## Requirements
@@ -18,6 +20,8 @@ You won't hear yourself while keyed. The node sends each call the conference aud
 ## Fallback
 
 If the call can't connect, HenWen starts the 1.x stream instead and shows a toast saying so. Causes include registration failing, no ICE candidate, no confirmation in time, or no audio arriving after confirmation. If the call drops unexpectedly, HenWen retries once after 3 seconds. After two failures in a short window, the page stays on the stream until it is reloaded.
+
+If an admin disconnects you, the kiosk shows a message and stops instead of reconnecting. You can press Listen again after a minute.
 
 Each case writes a line to the journal (`journalctl -u HenWen2 | grep sip-`):
 

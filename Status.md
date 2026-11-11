@@ -9,7 +9,8 @@ The full plan and the reasons behind each decision are in [`docs/HENWEN2-PLAYBOO
 | 2 | Per-user SIP accounts | Done, verified live 2026-11-10 |
 | 3 | One call for Listen + PTT | Done: three users at once, 2026-11-10 |
 | — | Listeners visible by callsign (PR #8) | Done 2026-11-11 |
-| — | Listener keyed state, Disconnect hangs up | Next |
+| — | Listener keyed light; admins can disconnect listeners (PR #10) | Done 2026-11-11 |
+| — | Recognize listeners by their live call, not their name | Next |
 | 4 | Recording and stream relay from the on-air mix | Planned |
 | 5 | Remove the 1.x audio pipeline; enforce listen-only in the call | Planned |
 | 6 | Load testing, session cap, TURN, 1.x → 2.0 migration and installer | Planned |

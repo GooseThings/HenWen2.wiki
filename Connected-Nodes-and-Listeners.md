@@ -18,11 +18,27 @@ Listener rows don't count as node connections:
 
 When a listener links, the node itself says nothing as long as its telemetry is off (`telemdefault=0`). app_rpt only plays the local "connected" message when telemetry mode is 2 or higher. Disconnects are never announced for these links. **A linked peer node with its own telemetry turned on may still announce the connect.**
 
-## Known gaps (being worked on)
+## Keyed light
 
-- **No keyed light yet.** app_rpt never sets the keyed flag for a phone-mode link, even while that listener is transmitting. The node itself does key. Keyed state will come from watching the `*99` and `#` digits on each call.
-- **Name collision.** A listener is recognized by name. If a real AllStar node links under a name that matches a HenWen callsign, it is labelled as a listener. The fix is to identify listeners by their live SIP call instead.
-- **Disconnect** on a listener row doesn't hang up the call yet.
+A listener's row lights up while they hold PTT, and their key-ups are counted like a node's. app_rpt doesn't report a listener as keyed, so HenWen follows the `*99` (key) and `#` (unkey) presses Asterisk receives on each call. Every press is logged with the callsign:
+
+```
+journalctl -u HenWen2 | grep SIP-KEY
+[SIP-KEY] N8GMZ keyed on 643930
+[SIP-KEY] N8GMZ unkeyed on 643930 after 3.7s
+```
+
+The light follows those presses, not the transmitter. A talking listener also counts as activity for Smart Connector's idle-wait, the ID monitor and announcement timing. Listeners don't appear in Latest Activity.
+
+## Disconnecting a listener
+
+The owner, superusers and admins can press the **X** on a listener's row. HenWen hangs up that account's call, and for 60 seconds the listener's kiosk stops instead of reconnecting. The listener sees "An admin disconnected your audio". For other roles the X shows a lock.
+
+The 60-second hold only affects HenWen's own kiosk. To keep an account out for good, clear its callsign in Manager > Users, which revokes its SIP login.
+
+## Known gaps
+
+- **Name collision.** A listener is recognized by name. If a real AllStar node links under a name that matches a HenWen callsign, it gets the listener label, light and X. The fix, recognizing listeners by their live call, is next.
 
 ## Why not the `0` prefix?
 
