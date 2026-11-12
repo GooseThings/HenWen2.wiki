@@ -15,6 +15,7 @@ Accounts without a callsign keep the 1.x Listen and Arm TX exactly as before.
 - [[Listen and Transmit]]: what users see, PTT, Mute, and fallback to the 1.x stream
 - [[Per-user SIP Setup]]: the one-time owner steps and assigning callsigns
 - [[Connected Nodes and Listeners]]: how listeners appear, announcements, and known gaps
+- [[Running with the ASL Web UI]]: the two setup steps, and what Manager hands over to AllStarLink's own web UI
 - [[Status]]: what's done, what's next
 
 Everything 2.0 shares with 1.x (rpt.conf editor, Smart Connector, announcements, NWS alerts, map layers, accounts and 2FA) is documented on the [HenWen 1.x wiki](https://github.com/GooseThings/HenWen/wiki).

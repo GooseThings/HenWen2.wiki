@@ -10,6 +10,7 @@ The full plan and the reasons behind each decision are in [`docs/HENWEN2-PLAYBOO
 | 3 | One call for Listen + PTT | Done: three users at once, 2026-11-10 |
 | — | Listeners visible by callsign (PR #8) | Done 2026-11-11 |
 | — | Listener keyed light; admins can disconnect listeners (PR #10) | Done 2026-11-11 |
+| — | Coexist with the ASL Web UI: own AMI user, Apache scoping, stale-save guard, node re-point, read-only handover (PRs #12-#19) | Done 2026-11-11 |
 | — | Recognize listeners by their live call, not their name | Next |
 | 4 | Recording and stream relay from the on-air mix | Planned |
 | 5 | Remove the 1.x audio pipeline; enforce listen-only in the call | Planned |
