@@ -21,7 +21,7 @@ You won't hear yourself while keyed. The node sends each call the conference aud
 
 If the call can't connect, HenWen starts the 1.x stream instead and shows a toast saying so. Causes include registration failing, no ICE candidate, no confirmation in time, or no audio arriving after confirmation. If the call drops unexpectedly, HenWen retries once after 3 seconds. After two failures in a short window, the page stays on the stream until it is reloaded.
 
-If an admin disconnects you, the kiosk shows a message and stops instead of reconnecting. You can press Listen again after a minute.
+If an admin disconnects you, the kiosk shows a message and stops instead of reconnecting. You can press Listen again after a minute. If you disconnected yourself (an owner, superuser or admin pressing the X on their own row, for example to move to another computer), the message is "You disconnected your own audio" and Listen works again straight away.
 
 Each case writes a line to the journal (`journalctl -u HenWen2 | grep sip-`):
 
