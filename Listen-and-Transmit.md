@@ -1,9 +1,9 @@
 # Listen and Transmit
 
-For an account that has a callsign (see [[Per-user SIP Setup]]), the kiosk's **Listen** button places a call from the browser into the node.
+For an account that has a callsign (see [[Per-user SIP Setup]]), the kiosk's **Listen** button places a call from the browser into the node. Listen is in the **Controls** card, above Connected Nodes, along with Mute, Rec, the volume slider and the box for connecting to another node.
 
 1. The browser asks for the microphone right away. If you refuse, you can still listen, but push-to-talk stays off.
-2. A toast confirms the direct call. The PTT bar appears if the account may transmit.
+2. A toast confirms the direct call. The PTT bar appears in the Controls card, under the volume slider, if the account may transmit.
 3. **PTT:** hold the bar, or hold the Space bar. A press sends `*99` and a release sends `#`. These are app_rpt's phone-mode key and unkey commands.
 4. **Mute** only silences playback in your browser. It does not unlink you.
 5. Volume and the speaker picker work the same as in 1.x.
