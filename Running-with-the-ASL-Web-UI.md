@@ -25,25 +25,28 @@ sudo bash /opt/HenWen2/asl-web-ui/rollback.sh  # undo the last run
 
 The package serves `/asl-web-ui/` on every website on the server, except HenWen's own, where HenWen answers that address. The script fixes both: the UI is served at `https://<HenWen hostname>/asl-web-ui/` and on no other site. Run it again after installing the package, because the install turns the server-wide setting back on once. Manager shows a reminder while it is needed.
 
-## What changes in Manager
+## What changed in Manager
 
-When the ASL Web UI is installed:
+HenWen no longer has its own pages for the jobs the ASL Web UI does. These were removed (PR #20):
 
-- Owners and superusers get an **ASL Web UI** link in the sidebar.
-- Pages it also covers carry a note saying where the same job lives there.
+| Removed from Manager | Do it in the ASL Web UI |
+|---|---|
+| General, Node and template settings | **Nodes** |
+| Raw Editor | **Manual Config Edit** |
+| rpt.conf Backups | **Manual Config Edit** keeps a change history; **Backups** makes whole-server archives |
+| Asterisk Console | **Asterisk > Console**, and **Diagnostics** for the log |
+| Installing Asterisk updates | **Diagnostics > Software updates**, which hands off to Cockpit |
 
-Once step 2 is done and the UI is running, and you open Manager through the node's web address:
+What HenWen still does with `rpt.conf`: **macros and schedules stay editable** in Manager, and DVSwitch setup still writes its own node stanza. Manager still checks weekly for Asterisk updates and tells you when one is available; it no longer installs them.
 
-- **General, Node and template settings, Raw Editor and Backups become read-only**, with a link to the ASL Web UI. Make those changes there.
-- **Macros and schedules stay editable** in HenWen.
-- To keep editing in HenWen anyway, add `Environment="ASL_WEB_UI_HANDOVER=0"` to the service file and restart.
+A box without the ASL Web UI has no browser page for those settings: edit `/etc/asterisk/rpt.conf` by hand there, or install `asl-web-ui` (Debian 13).
 
-Opening Manager directly on HenWen's own port never goes read-only, since the ASL Web UI isn't reachable from there.
+When the ASL Web UI is installed and step 2 is done, owners and superusers get an **ASL Web UI** link in Manager's sidebar. The link appears only when Manager is opened through the node's web address, not on HenWen's own port.
 
 ## Two things to know
 
 - **Renaming or removing a node.** The ASL Web UI renames a node in `rpt.conf`, but HenWen's connectors, node IDs, announcements, permanent links and lockouts keep the old number. Manager shows a warning listing them, with a **Re-point** button to move them to a node that still exists. A DVSwitch bridge node is listed too, and is changed on the DVSwitch page.
-- **Saving from an old page.** If `rpt.conf` changed since a Manager page loaded it (in the ASL Web UI, another tab, or by hand), HenWen refuses the save and asks you to reload, so the newer edit isn't overwritten.
+- **Saving from an old page.** If `rpt.conf` changed since a Manager page loaded it (in the ASL Web UI, another tab, or by hand), HenWen refuses a macro or schedule save and asks you to reload, so the newer edit isn't overwritten.
 
 ## HTTPS certificates
 

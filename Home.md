@@ -18,7 +18,7 @@ Accounts without a callsign keep the 1.x Listen and Arm TX exactly as before.
 - [[Running with the ASL Web UI]]: the two setup steps, and what Manager hands over to AllStarLink's own web UI
 - [[Status]]: what's done, what's next
 
-Everything 2.0 shares with 1.x (rpt.conf editor, Smart Connector, announcements, NWS alerts, map layers, accounts and 2FA) is documented on the [HenWen 1.x wiki](https://github.com/GooseThings/HenWen/wiki).
+Everything 2.0 shares with 1.x (Smart Connector, announcements, NWS alerts, map layers, accounts and 2FA) is documented on the [HenWen 1.x wiki](https://github.com/GooseThings/HenWen/wiki).
 
 > **Install:** there is no 2.0 installer or upgrade path from 1.x yet (Phase 6). Run 1.x for now.
 
