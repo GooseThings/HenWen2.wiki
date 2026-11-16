@@ -9,7 +9,7 @@ Steps 1 and 2 apply to any HenWen box, before or after the ASL Web UI is install
 ### 1. Give HenWen its own AMI user
 
 ```bash
-sudo bash /opt/HenWen2/ami-setup.sh
+sudo bash /opt/HenWen2/scripts/ami-setup.sh
 ```
 
 HenWen used to log into Asterisk as `admin`. The ASL Web UI's **Asterisk > Settings > AMI Secret** changes that user's secret and tells only Allmon3, which would disconnect HenWen. The script adds a `[henwen]` user to `manager.conf` (loopback only, `[admin]` untouched, `manager.conf` backed up first), tests the login, and only then points the service at it. If the login fails, the service keeps the credentials it has. The script does not print secrets; the new one is in `manager.conf` under `[henwen]` and in the service file.
@@ -19,8 +19,8 @@ Until this is done, **Manager > AMI Diagnostics** shows a warning.
 ### 2. Serve the ASL Web UI on HenWen's site only
 
 ```bash
-sudo bash /opt/HenWen2/asl-web-ui/apply.sh     # safe to re-run
-sudo bash /opt/HenWen2/asl-web-ui/rollback.sh  # undo the last run
+sudo bash /opt/HenWen2/setup/asl-web-ui/apply.sh     # safe to re-run
+sudo bash /opt/HenWen2/setup/asl-web-ui/rollback.sh  # undo the last run
 ```
 
 The package serves `/asl-web-ui/` on every website on the server, except HenWen's own, where HenWen answers that address. The script fixes both: the UI is served at `https://<HenWen hostname>/asl-web-ui/` and on no other site. Run it again after installing the package, because the install turns the server-wide setting back on once. Manager shows a reminder while it is needed.
@@ -77,4 +77,4 @@ When the ASL Web UI is installed and step 2 is done, owners and superusers get a
 
 ## HTTPS certificates
 
-Let HenWen's `tx-spike/setup-https.sh` own the certificate for HenWen's hostname. Don't request that same hostname from the ASL Web UI's HTTPS page: two sites would claim it and Apache would serve whichever loads first.
+Let HenWen's `setup/browser-tx/setup-https.sh` own the certificate for HenWen's hostname. Don't request that same hostname from the ASL Web UI's HTTPS page: two sites would claim it and Apache would serve whichever loads first.

@@ -20,7 +20,17 @@ Accounts without a callsign keep the 1.x Listen and Arm TX exactly as before.
 
 Everything 2.0 shares with 1.x (Smart Connector, announcements, NWS alerts, map layers, accounts and 2FA) is documented on the [HenWen 1.x wiki](https://github.com/GooseThings/HenWen/wiki).
 
-> **Current release:** [v2.0.0-beta.1](https://github.com/GooseThings/HenWen2/releases/tag/v2.0.0-beta.1), a pre-release. There is no 2.0 installer or upgrade path from 1.x yet (Phase 6), and the Manager's Launch Updater still targets 1.x: do not use it on a 2.0 checkout. Run 1.x for a new install for now.
+> **Current release:** [v2.0.0-beta.1](https://github.com/GooseThings/HenWen2/releases/tag/v2.0.0-beta.1), a pre-release. There is no 2.0 installer or upgrade path from 1.x yet (Phase 6), and new installs should use 1.x for now.
+>
+> **Updating a 2.0 checkout from v2.0.0-beta.1:** do it by hand once. The beta's Launch Updater still targets 1.x, and the repository has since moved into folders (`scripts/`, `setup/`, `henwen/`), which changed the paths the sudoers rule allows:
+>
+> ```bash
+> cd /opt/HenWen2 && git pull --ff-only
+> sudo bash scripts/provision-sudoers.sh
+> sudo systemctl restart HenWen2
+> ```
+>
+> After that, Manager's **Launch Updater** updates 2.0 in place. It resets `/opt/HenWen2` to `main`, so uncommitted changes there are lost.
 
 ## Getting help
 

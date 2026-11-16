@@ -14,7 +14,7 @@ You won't hear yourself while keyed. The node sends each call the conference aud
 
 ## Requirements
 
-- **HTTPS.** Browsers only allow microphone access and WebRTC on a secure page. Use `tx-spike/setup-https.sh` or any HTTPS front end (Tailscale Serve, Cloudflare Tunnel, a reverse proxy).
+- **HTTPS.** Browsers only allow microphone access and WebRTC on a secure page. Use `setup/browser-tx/setup-https.sh` or any HTTPS front end (Tailscale Serve, Cloudflare Tunnel, a reverse proxy).
 - **UDP media.** The call's audio travels directly over UDP 10000-10100 to the node. An HTTPS-only tunnel carries the signaling but not the audio. Manager > TX Diagnostics checks this.
 
 ## Fallback

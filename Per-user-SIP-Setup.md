@@ -5,8 +5,8 @@ Each HenWen account with a callsign gets its own Asterisk SIP login. The owner s
 ## One-time (owner, root shell)
 
 ```bash
-sudo bash /opt/HenWen2/sip-users/apply.sh
-sudo INSTALL_DIR=/opt/HenWen2 SERVICE_NAME=HenWen2 bash /opt/HenWen2/provision-sudoers.sh
+sudo bash /opt/HenWen2/setup/sip-users/apply.sh
+sudo bash /opt/HenWen2/scripts/provision-sudoers.sh
 ```
 
 `apply.sh` adds one `#tryinclude` to `pjsip.conf` and one to `extensions.conf`. They load the files HenWen generates in `/etc/asterisk/custom/`. You can also start it from the card on Manager > TX Diagnostics, once the sudoers line is in place. Browser TX (`tx-spike/apply.sh`) and HTTPS must already be set up.
@@ -27,7 +27,7 @@ The SIP files are also re-rendered each time HenWen starts, so an upgrade that c
 ## Checking a login without a browser
 
 ```bash
-sudo /opt/HenWen2/sip-users/check-register.py --user henwen-u-n8gmz --auth-user N8GMZ --password '<secret>'
+sudo /opt/HenWen2/setup/sip-users/check-register.py --user henwen-u-n8gmz --auth-user N8GMZ --password '<secret>'
 ```
 
 This should print `PASS`, and `pjsip show endpoints` should list `henwen-u-n8gmz`. The SIP user is the endpoint name, and the auth user is the callsign.
