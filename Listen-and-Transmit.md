@@ -19,7 +19,7 @@ AllStarLink plays no courtesy tone for a browser call, so HenWen plays one in th
 - **When you let go of PTT**, you hear it at once.
 - **When another HenWen user or a linked node unkeys**, everyone listening by call hears it when the Connected Nodes light goes out. That can be a few seconds after the actual unkey.
 - **No tone** if someone hangs up or unlinks while still keyed.
-- **Turning it off:** the **Courtesy Tone** button in the PTT bar, next to **Audio Sources**, turns it off or on for that browser only. **Mute** also silences it, and it follows the volume slider and speaker picker.
+- **Turning it off:** the **Browser CT** button in the PTT bar, next to **Audio Sources**, turns it off or on for that browser only. **Mute** also silences it, and it follows the volume slider and speaker picker.
 
 ## Setting up
 
