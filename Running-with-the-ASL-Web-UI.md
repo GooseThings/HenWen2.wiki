@@ -14,7 +14,7 @@ sudo bash /opt/HenWen2/scripts/ami-setup.sh
 
 HenWen used to log into Asterisk as `admin`. The ASL Web UI's **Asterisk > Settings > AMI Secret** changes that user's secret and tells only Allmon3, which would disconnect HenWen. The script adds a `[henwen]` user to `manager.conf` (loopback only, `[admin]` untouched, `manager.conf` backed up first), tests the login, and only then points the service at it. If the login fails, the service keeps the credentials it has. The script does not print secrets; the new one is in `manager.conf` under `[henwen]` and in the service file.
 
-Until this is done, **Manager > AMI Diagnostics** shows a warning.
+Until this is done, **Manager → AMI Diagnostics** shows a warning.
 
 ### 2. Serve the ASL Web UI on HenWen's site only
 

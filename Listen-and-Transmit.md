@@ -12,10 +12,35 @@ While you hold PTT, your row in Connected Nodes lights up for everyone watching 
 
 You won't hear yourself while keyed. The node sends each call the conference audio minus that call's own voice.
 
-## Requirements
+## Setting up
 
-- **HTTPS.** Browsers only allow microphone access and WebRTC on a secure page. Use `setup/browser-tx/setup-https.sh` or any HTTPS front end (Tailscale Serve, Cloudflare Tunnel, a reverse proxy).
-- **UDP media.** The call's audio travels directly over UDP 10000-10100 to the node. An HTTPS-only tunnel carries the signaling but not the audio. Manager > TX Diagnostics checks this.
+Browser audio needs three things, set up once.
+
+1. **HTTPS.** Browsers allow microphone access and WebRTC only on a secure page, so plain `http://<ip>:5000` won't do. Either run HenWen's own Apache and Let's Encrypt setup, or put any HTTPS front end in front of HenWen, such as Tailscale Serve, Cloudflare Tunnel or a reverse proxy elsewhere.
+
+   ```bash
+   sudo bash /opt/HenWen2/setup/browser-tx/setup-https.sh <hostname> <email>   # Let's Encrypt; needs ports 80 and 443 forwarded
+   sudo bash /opt/HenWen2/setup/browser-tx/setup-https.sh --lan                # your own network only, self-signed
+   sudo bash /opt/HenWen2/setup/browser-tx/setup-https.sh --http-only          # Apache only; you front HTTPS yourself
+   ```
+
+   If you front HTTPS yourself, the front end must also proxy the WebSocket path `/asterisk-ws`.
+2. **Asterisk WebRTC setup.** This enables the Asterisk modules, adds the shared `henwen-tx` endpoint, and adds the `/asterisk-ws` proxy line to every HenWen Apache site. The Owner can press **Apply Browser TX Setup** on **Manager → TX Diagnostics**, or run it from a shell:
+
+   ```bash
+   sudo bash /opt/HenWen2/setup/browser-tx/apply.sh
+   ```
+
+   `setup/browser-tx/rollback.sh` undoes it.
+3. **UDP media.** The audio travels directly over UDP 10000-10100 to the node. An HTTPS-only tunnel carries the signaling but not the audio, so those ports need a direct path, which on most home networks means a router forward.
+
+**Manager → TX Diagnostics → Run Diagnostics** checks all of this end to end: the Apache site, the secret, the PJSIP endpoint, HTTPS, and the network and NAT checks from `setup/browser-tx/check-ports.sh`.
+
+After that, follow [[Per-user SIP Setup]] to give accounts their own call.
+
+## Arm TX (accounts without the call)
+
+Accounts that don't get the call (see below) keep 1.x's two-part setup. **Listen** plays a stream of the node's audio, and **Arm TX** in the Controls card opens a separate call on the shared `henwen-tx` login, used only to transmit. Once it's armed, hold the PTT bar or the Space bar to talk.
 
 ## Fallback
 

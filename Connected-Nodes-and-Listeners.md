@@ -36,7 +36,7 @@ The owner, superusers and admins can press the **X** on a listener's row. HenWen
 
 Pressing the X on **your own** row is how you move from one computer to another. The browser that was listening stops with "You disconnected your own audio", and you can press Listen on either computer at once, with no 60-second wait. Kiosk pages that were open before the update need a reload first.
 
-The 60-second hold only affects HenWen's own kiosk. To keep an account out for good, clear its callsign in Manager > Users, which revokes its SIP login.
+The 60-second hold only affects HenWen's own kiosk. To keep an account out for good, clear its callsign in **Manager → User Management**, which revokes its SIP login.
 
 ## Known gaps
 

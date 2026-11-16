@@ -9,11 +9,11 @@ sudo bash /opt/HenWen2/setup/sip-users/apply.sh
 sudo bash /opt/HenWen2/scripts/provision-sudoers.sh
 ```
 
-`apply.sh` adds one `#tryinclude` to `pjsip.conf` and one to `extensions.conf`. They load the files HenWen generates in `/etc/asterisk/custom/`. You can also start it from the card on Manager > TX Diagnostics, once the sudoers line is in place. Browser TX (`tx-spike/apply.sh`) and HTTPS must already be set up.
+`apply.sh` adds one `#tryinclude` to `pjsip.conf` and one to `extensions.conf`. They load the files HenWen generates in `/etc/asterisk/custom/`. You can also start it from the card on **Manager → TX Diagnostics**, once the sudoers line is in place. HTTPS and the browser TX setup must already be done: see [[Listen and Transmit]].
 
 ## Assigning a callsign
 
-Go to Manager > Users and set the **Callsign** field. HenWen then:
+Go to **Manager → User Management** and set the **Callsign** field. HenWen then:
 
 - creates a SIP endpoint `henwen-u-<callsign>`. Its dialplan reaches only that account's own node, so a leaked credential can't dial anywhere else.
 - links the account to the node as `<CALLSIGN>`, for example `N8GMZ`;

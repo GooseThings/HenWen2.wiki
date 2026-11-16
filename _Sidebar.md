@@ -1,10 +1,26 @@
 **HenWen 2.0**
 
 - [[Home]]
+
+**Getting started**
+- [[Installation]]
+- [[Running with the ASL Web UI]]
+
+**Using HenWen**
+- [[Status Board and Accounts]]
 - [[Listen and Transmit]]
 - [[Per-user SIP Setup]]
 - [[Connected Nodes and Listeners]]
-- [[Running with the ASL Web UI]]
-- [[Status]]
 
-[HenWen 1.x wiki](https://github.com/GooseThings/HenWen/wiki)
+**Features**
+- [[Smart Connector]]
+- [[Announcements]]
+- [[Weather Alerts]]
+- [[Node ID]]
+- [[Recording]]
+- [[Stream Relay]]
+
+**Reference**
+- [[Troubleshooting]]
+- [[Reference]]
+- [[Status]]
