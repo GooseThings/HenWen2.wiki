@@ -16,6 +16,7 @@ The full plan and the reasons behind each decision are in [`docs/HENWEN2-PLAYBOO
 | — | First pre-release, [v2.0.0-beta.1](https://github.com/GooseThings/HenWen2/releases/tag/v2.0.0-beta.1) (PR #28) | Published 2026-11-16 |
 | — | Launch Updater updates 2.0; Rotate SECRET_KEY and Change Ports act on `HenWen2` (PR #29) | Done 2026-11-16 |
 | — | Repository organized into `henwen/`, `scripts/`, `setup/`, `systemd/`, `docs/` (PR #30) | Done 2026-11-16 |
+| — | Second pre-release, [v2.0.0-beta.2](https://github.com/GooseThings/HenWen2/releases/tag/v2.0.0-beta.2) (PRs #29-#33) | Published 2026-11-16 |
 | — | Walk through every ASL Web UI page on a HenWen box and record what breaks | Owed |
 | — | Recognize listeners by their live call, not their name | Next |
 | 4 | Recording and stream relay from the on-air mix | Planned |

@@ -30,7 +30,7 @@ Accounts without a callsign keep the 1.x Listen and Arm TX exactly as before.
 - [[Reference]]: environment variables and file structure
 - [[Status]]: what's done and what's next
 
-> **Current release:** [v2.0.0-beta.1](https://github.com/GooseThings/HenWen2/releases/tag/v2.0.0-beta.1), a pre-release. There is no 2.0 installer or upgrade path from 1.x yet (Phase 6), and new installs should use 1.x for now.
+> **Current release:** [v2.0.0-beta.2](https://github.com/GooseThings/HenWen2/releases/tag/v2.0.0-beta.2), a pre-release. There is no 2.0 installer or upgrade path from 1.x yet (Phase 6), and new installs should use 1.x for now.
 >
 > **Updating a 2.0 checkout from v2.0.0-beta.1:** do it by hand once. The beta's Launch Updater still targets 1.x, and the repository has since moved into folders (`scripts/`, `setup/`, `henwen/`), which changed the paths the sudoers rule allows:
 >
