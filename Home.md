@@ -20,7 +20,7 @@ Accounts without a callsign keep the 1.x Listen and Arm TX exactly as before.
 
 Everything 2.0 shares with 1.x (Smart Connector, announcements, NWS alerts, map layers, accounts and 2FA) is documented on the [HenWen 1.x wiki](https://github.com/GooseThings/HenWen/wiki).
 
-> **Install:** there is no 2.0 installer or upgrade path from 1.x yet (Phase 6). Run 1.x for now.
+> **Current release:** [v2.0.0-beta.1](https://github.com/GooseThings/HenWen2/releases/tag/v2.0.0-beta.1), a pre-release. There is no 2.0 installer or upgrade path from 1.x yet (Phase 6), and the Manager's Launch Updater still targets 1.x: do not use it on a 2.0 checkout. Run 1.x for a new install for now.
 
 ## Getting help
 

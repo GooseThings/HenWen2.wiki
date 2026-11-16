@@ -13,6 +13,7 @@ The full plan and the reasons behind each decision are in [`docs/HENWEN2-PLAYBOO
 | — | Coexist with the ASL Web UI: own AMI user, Apache scoping, stale-save guard, node re-point, read-only handover (PRs #12-#19) | Done 2026-11-11 |
 | — | Manager pages the ASL Web UI replaces are removed (PR #20) | Done 2026-11-11 |
 | — | Production runs next to the ASL Web UI: own AMI user, UI scoped to HenWen's site, Cockpit on the site's certificate | Done 2026-11-11 |
+| — | First pre-release, [v2.0.0-beta.1](https://github.com/GooseThings/HenWen2/releases/tag/v2.0.0-beta.1) (PR #28) | Published 2026-11-16 |
 | — | Walk through every ASL Web UI page on a HenWen box and record what breaks | Owed |
 | — | Recognize listeners by their live call, not their name | Next |
 | 4 | Recording and stream relay from the on-air mix | Planned |
