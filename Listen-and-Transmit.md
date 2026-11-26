@@ -56,6 +56,8 @@ Accounts that don't get the call (see below) keep 1.x's two-part setup. **Listen
 
 If the call can't connect, HenWen starts the 1.x stream instead and shows a toast saying so. Causes include registration failing, no ICE candidate, no confirmation in time, or no audio arriving after confirmation. If the call drops unexpectedly, HenWen retries once after 3 seconds. After two failures in a short window, the page stays on the stream until it is reloaded.
 
+If the connection to the node drops for a moment (a weak Wi-Fi link, for example), audio keeps playing while the browser reconnects. Once it has, HenWen redials the call straight away and shows a "reconnecting audio" toast. These reconnects don't count as failures.
+
 If an admin disconnects you, the kiosk shows a message and stops instead of reconnecting. You can press Listen again after a minute. If you disconnected yourself (an owner, superuser or admin pressing the X on their own row, for example to move to another computer), the message is "You disconnected your own audio" and Listen works again straight away.
 
 Each case writes a line to the journal (`journalctl -u HenWen2 | grep sip-`):
@@ -66,6 +68,9 @@ Each case writes a line to the journal (`journalctl -u HenWen2 | grep sip-`):
 | `sip-media ice=connected rx=… tx=…` | audio is flowing both ways |
 | `sip-fallback` / `sip-nomedia` | the call failed, and the 1.x stream took over |
 | `sip-stats` | periodic packet, loss and jitter figures |
+| `sip-ws-lost` | the browser's connection to the node dropped mid-call |
+| `sip-ws-recover after …ms` | the connection came back and the call was redialled |
+| `sip-ended: Dialog Error` | the call died on a dropped connection before it could be redialled |
 
 So far every connection has worked on STUN alone. TURN is only considered if `sip-fallback` lines start showing up.
 
