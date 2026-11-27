@@ -51,7 +51,7 @@ Accounts are managed under **Manager → User Management**. There are four roles
 | System Settings: secret key and network ports; Launch Updater | | | ✓ | ✓ |
 | Create Admin and Superuser accounts, delete accounts, reset another account's 2FA, invites | | | ✓ | ✓ |
 | Node Lockout, Kiosk Banner | | | | ✓ |
-| Recording Settings, Stream Relay, DVSwitch, Meshtastic, Discord Relay, IRC Relay | | | | ✓ |
+| Recording Settings, Stream Relay, DVSwitch ([[DMR Bridge]]), Meshtastic, Discord Relay, IRC Relay | | | | ✓ |
 | Asterisk Updates, RX audio settings and RX Diagnostics | | | | ✓ |
 | The one-time setup buttons (browser TX, per-user SIP, low-latency audio) | | | | ✓ |
 

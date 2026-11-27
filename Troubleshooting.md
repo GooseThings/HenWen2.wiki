@@ -71,3 +71,7 @@ cd /opt/HenWen2 && sudo ./venv/bin/pip install -r requirements.txt
 sudo systemctl restart HenWen2
 sudo -u asterisk /opt/HenWen2/venv/bin/piper --help    # should print usage
 ```
+
+## DMR bridge audio is too loud or too quiet
+
+Use **Manager → DVSwitch → Audio Levels** (Owner). **AllStar → DMR** sets how loud the node sounds on DMR, and **DMR → AllStar** sets how loud DMR callers sound on the node. A browser operator needing their mic much lower on the bridge than on analog nodes means the AllStar → DMR gain is too high. The default is 0.35. See [[DMR Bridge]].

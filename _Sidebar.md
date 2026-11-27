@@ -19,6 +19,7 @@
 - [[Node ID]]
 - [[Recording]]
 - [[Stream Relay]]
+- [[DMR Bridge]]
 
 **Reference**
 - [[Troubleshooting]]
