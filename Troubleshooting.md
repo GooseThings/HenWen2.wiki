@@ -40,7 +40,7 @@ See [Does HenWen need sudo?](Installation#does-henwen-need-sudo).
 ## Listen
 
 - **Accounts with a callsign** get a direct call. If it falls back to the 1.x stream, the reason is in the journal: `journalctl -u HenWen2 | grep sip-`. See [[Listen and Transmit]].
-- **The call keeps reconnecting:** repeated `sip-ws-lost` / `sip-ws-recover` lines mean the network between the browser and the node keeps dropping. Check the node's Wi-Fi with `iw dev wlp2s0 link` (use your own interface name): a signal of -70 dBm or weaker, or a low bitrate, means a weak link. Ethernet fixes it. Local browsers that reach the node through the router's public IP also add the router to the path; a local DNS entry pointing the hostname at the node's LAN address avoids that.
+- **The call keeps reconnecting:** repeated `sip-ws-lost` / `sip-ws-recover` lines, especially from several listeners at the same second, usually mean a linked node sent app_rpt text that isn't valid UTF-8 (the DVSwitch bridge's DMR caller data, for example), and the browser closed its connection. Browser TX setup installs the `henwen-sip-ws` relay to clean that text. Check **Manager → TX Diagnostics → SIP WebSocket relay**; if it warns, run **Apply Browser TX Setup**, and if it fails, run `sudo systemctl restart henwen-sip-ws` and read `journalctl -u henwen-sip-ws`. Drops from a single listener only point to that listener's network instead.
 - **No sound on the 1.x stream:** check that MixMonitor is loaded with `asterisk -rx "module show like mixmonitor"`. **Manager → RX Diagnostics** (Owner) checks the low-latency path.
 
 ## The TX button or PTT bar doesn't appear
