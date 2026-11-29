@@ -50,4 +50,26 @@ If the page reports that the live update or the ini write failed, the reason is 
 journalctl -u HenWen2 --since "-5min" | grep -i dvswitch
 ```
 
+## If the bridge drops
+
+When BrandMeister's server stops answering, STFU (the program that connects the bridge to BrandMeister) exits, and systemd starts it again every 60 seconds until the server answers. Each try makes three login attempts, so during an outage that's three attempts about every 80 seconds. BrandMeister doesn't publish a reconnect limit, and this pace stays well clear of hammering its servers. When the server comes back, the bridge reconnects on its start talkgroup. If you had tuned to another talkgroup, tune it again.
+
+It does **not** retry when the problem is local:
+
+- **Port in use** (exit code 251) means another program holds STFU's port.
+- **Config error** (exit code 253) means the STFU ini can't be read.
+
+Fix the cause, then run `sudo systemctl restart stfu`.
+
+To see what happened:
+
+```
+systemctl status stfu
+tail -20 /var/log/dvswitch/STFU.log
+```
+
+`Error logging into BM server. Error code: -6 (Server Timeout)` means BrandMeister isn't answering, and the bridge will keep retrying. A login error that never clears usually means the BrandMeister hotspot password (set in SelfCare) doesn't match the one in guided setup.
+
+Bridges set up before PR #56 (29 Nov 2026) gave up after about 20 seconds of outage and stayed down until restarted by hand. Re-run guided setup to install the current retry rule.
+
 See also [[Troubleshooting]].
