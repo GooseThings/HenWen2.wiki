@@ -50,6 +50,12 @@ If the page reports that the live update or the ini write failed, the reason is 
 journalctl -u HenWen2 --since "-5min" | grep -i dvswitch
 ```
 
+## What HenWen keeps off DMR
+
+While the bridge is linked, HenWen plays announcements, weather alerts and Node ID with **Local only**, even when they're set to **All connected links**, so they don't go out on the talkgroup. Your own RF and browser listeners still hear them. See [[Node ID#while-the-dmr-bridge-is-linked]].
+
+app_rpt's own built-in ID (`idrecording` in `rpt.conf`) does still reach DMR, because app_rpt plays it on every link. To keep IDs off DMR, remove `idrecording` and let HenWen's [[Node ID]] do the identifying.
+
 ## If the bridge drops
 
 When BrandMeister's server stops answering, STFU (the program that connects the bridge to BrandMeister) exits, and systemd starts it again every 60 seconds until the server answers. Each try makes three login attempts, so during an outage that's three attempts about every 80 seconds. BrandMeister doesn't publish a reconnect limit, and this pace stays well clear of hammering its servers. When the server comes back, the bridge reconnects on its start talkgroup. If you had tuned to another talkgroup, tune it again.

@@ -7,7 +7,7 @@ Schedule audio to play on a node. The audio can be an uploaded file (mp3, wav, o
 Each announcement has:
 - **A time window** and **repeat interval.**
 - **An idle-settle period:** it waits for the node to be quiet before playing.
-- **A playback mode:** local only, or all links. See [[Node ID]] for what the two modes reach.
+- **A playback mode:** local only, or all links. See [[Node ID#playback-mode]] for what the two modes reach. While the [[DMR Bridge]] is linked, all links plays as local only.
 
 ## Text-to-speech
 

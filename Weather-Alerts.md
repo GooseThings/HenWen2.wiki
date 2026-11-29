@@ -7,7 +7,7 @@ HenWen polls the National Weather Service every couple of minutes for active ale
 ## Setting it up
 
 - **Zone:** press **Detect Zone** to fill it in from the node's location, or type an NWS UGC code.
-- **Alert settings:** pick the alert types, the node, the playback mode, the voice, and how often an active alert repeats.
+- **Alert settings:** pick the alert types, the node, the playback mode (see [[Node ID#playback-mode]]), the voice, and how often an active alert repeats. While the [[DMR Bridge]] is linked, alerts play local only so they don't go out on DMR.
 - **Send Test Alert** runs the whole chain without waiting for real weather.
 
 ## How alert announcements differ
