@@ -93,8 +93,8 @@ The same events are still written to the journal:
 
 ```
 journalctl -u HenWen2 | grep '\[AUTH\]'
-[AUTH] Failed login attempt for 'admin'
-[AUTH] Login: 'n8gmz' (role=owner)
+[2026-12-11 20:40:02] [WARN] [AUTH] Failed login attempt for 'admin'
+[2026-12-11 20:40:15] [INFO] [AUTH] Login: 'N8GMZ' (role=owner)
 ```
 
 ---
