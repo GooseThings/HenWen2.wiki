@@ -71,6 +71,14 @@ Set these in **Manager → User Management**:
 
 ---
 
+## Invite links
+
+Instead of creating an account and choosing its password yourself, click **+ Invite** in **Manager → User Management**. Pick the role, the same per-account options as above, and how long the link stays valid: **1 day** (the default), **3 days**, **7 days**, **30 days** or **Never expires**. Then click **Create Invite** and give the one-time link to the person yourself. They choose their own username and password when they open it, so nobody else ever knows the password.
+
+A link works once. Unused invites are listed under **Pending Invites** with their expiry date, or **Never** for one that doesn't expire. **Revoke** stops a link from working. A never-expiring link stays valid until someone uses it or you revoke it, so revoke any you no longer need. Admins can invite User accounts only; Superusers and Owners can invite any role up to their own.
+
+---
+
 ## Node Lockout
 
 Under **Manager → Node Control → Node Lockout**, an Owner can lock any local node. While a node is locked, every other role, Admin and Superuser included, is read-only across the whole system. Pages still load, but anything that changes state is refused with "Locked by the node owner". Chat stays open. The kiosk header shows a **LOCKED** badge (a padlock on narrow screens) next to the node number until an Owner unlocks the node.
