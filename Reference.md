@@ -50,6 +50,8 @@ The defaults below are the code's own. The production service file overrides som
 | `SECRET_KEY` | `henwen-change-me` | Signs session cookies. Rotate it on **System Settings**. |
 | `SECURE_COOKIES` | `false` | Cookies are already `Secure` on any request that arrives over HTTPS. Set `true` to force it on plain HTTP too. |
 | `SESSION_IDLE_TIMEOUT` | `1800` | Seconds of inactivity before logout. `0` disables. |
+| `LOGIN_LOG_RETENTION_DAYS` | `90` | Days the Login Log keeps an entry. |
+| `LOGIN_LOG_MAX_ROWS` | `5000` | Most entries the Login Log keeps. |
 | `PASSWORD_PEPPER` | *(empty, off)* | An optional extra secret mixed into password hashes. Existing accounts are re-hashed at their next login. |
 | `SERVICE_NAME` | `HenWen2` | The systemd unit HenWen restarts after a key or port change. |
 | `SERVICE_FILE_PATH` | `/etc/systemd/system/<SERVICE_NAME>.service` | The unit file those changes edit. |
