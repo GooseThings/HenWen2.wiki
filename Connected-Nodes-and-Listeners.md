@@ -41,9 +41,11 @@ The **X** on the guest row hangs up **every** guest at once and holds all of the
 
 The 60-second hold only affects HenWen's own kiosk. To keep an account out for good, clear its callsign in **Manager → User Management**, which revokes its SIP login.
 
-## Known gaps
+## How HenWen tells a listener from a node
 
-- **Name collision.** A listener is recognized by name. If a real AllStar node links under a name that matches a HenWen callsign, it gets the listener label, light and X. The fix, recognizing listeners by their live call, is next.
+A link named like a HenWen account's callsign counts as a listener only while that account's call into the same node is actually up. If a real AllStar node or IAX client links under a name that matches a HenWen callsign, while that account isn't listening, it's a node: it gets connect and disconnect alerts, Smart Connector's "disconnect all first" drops it, and it gets no listener label.
+
+HenWen checks Asterisk's live calls only while such a name is linked, at most every 5 seconds, plus right away when a new one appears. After a listener hangs up, their callsign still counts as a listener for 2 minutes, so the moment between the call ending and the link vanishing isn't reported as a node disconnecting. If HenWen can't reach Asterisk to check, it goes by the name alone.
 
 ## Why not the `0` prefix?
 
