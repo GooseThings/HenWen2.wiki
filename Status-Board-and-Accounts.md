@@ -45,11 +45,11 @@ Accounts are managed under **Manager → User Management**. There are four roles
 | Change own password and two-factor authentication (**Account** in the header menu) | ✓ | ✓ | ✓ | ✓ |
 | Manager: Dashboard, Node Control, macros and schedules, Announcements, Smart Connector, Alerts, Weather Alerts, Recordings, Conn. History, AMI and TX Diagnostics, Kiosk Settings | | ✓ | ✓ | ✓ |
 | DTMF Control: the safe functions | | ✓ | ✓ | ✓ |
-| Create User accounts | | ✓ | ✓ | ✓ |
+| Create User accounts and User invites | | ✓ | ✓ | ✓ |
 | DTMF Control: every function | | | ✓ | ✓ |
 | Node ID, Node Access | | | ✓ | ✓ |
 | System Settings: secret key and network ports; Launch Updater | | | ✓ | ✓ |
-| Create Admin and Superuser accounts, delete accounts, reset another account's 2FA, invites | | | ✓ | ✓ |
+| Create Admin and Superuser accounts and invites, delete accounts, reset another account's 2FA | | | ✓ | ✓ |
 | Node Lockout, Kiosk Banner | | | | ✓ |
 | Recording Settings, Stream Relay, DVSwitch ([[DMR Bridge]]), Meshtastic, Discord Relay, IRC Relay | | | | ✓ |
 | Asterisk Updates, RX audio settings and RX Diagnostics | | | | ✓ |
