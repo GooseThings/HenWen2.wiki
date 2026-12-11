@@ -85,6 +85,8 @@ If the call can't connect, HenWen starts the 1.x stream instead and shows a toas
 
 If the connection to the node drops for a moment, audio keeps playing while the browser reconnects. Once it has, HenWen redials the call straight away and shows a "reconnecting audio" toast. These reconnects don't count as failures.
 
+If the node can't be reached at all while audio is starting, for example while a phone switches between Wi-Fi and mobile data, or while the browser has paused a background tab, Listen gives up after 12 seconds with "Lost connection to the node". It then starts again on its own as soon as the page can reach the node, up to five times within ten minutes. Pressing Listen or Stop cancels this. The message "your network may be blocking the live stream" now means something else: the node answered but no audio arrived.
+
 The call's signalling goes through a small relay on the node (`henwen-sip-ws`), which cleans text from linked nodes that would otherwise make the browser drop the connection. It's installed by browser TX setup; see [[Troubleshooting]] if listeners keep reconnecting together.
 
 If an admin disconnects you, the kiosk shows a message and stops instead of reconnecting. You can press Listen again after a minute. If you disconnected yourself (an owner, superuser or admin pressing the X on their own row, for example to move to another computer), the message is "You disconnected your own audio" and Listen works again straight away.
@@ -100,6 +102,7 @@ Each case writes a line to the journal (`journalctl -u HenWen2 | grep sip-`):
 | `sip-ws-lost` | the browser's connection to the node dropped mid-call |
 | `sip-ws-recover after …ms` | the connection came back and the call was redialled |
 | `sip-ended: Dialog Error` | the call died on a dropped connection before it could be redialled |
+| `listen-retry: node unreachable for … s, try …` | Listen restarted by itself once the node could be reached again |
 
 So far every connection has worked on STUN alone. TURN is only considered if `sip-fallback` lines start showing up.
 
