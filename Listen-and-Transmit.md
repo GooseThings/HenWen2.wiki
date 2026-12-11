@@ -40,7 +40,14 @@ Each change is logged to the journal:
 journalctl -u HenWen2 | grep tx-mic-reapply
 ```
 
-`tx-mic-reapply: ok` means the call switched. `tx-mic-reapply-err` means the phone refused the new microphone. Stop and start Listen to try again.
+If the phone can't open the microphone with the new setting, HenWen keeps the previous one, puts it back in Audio Sources, and says so. If no microphone opens at all, the call carries on as listen-only: the PTT bar goes away so you can't key the node with no audio, and an Arm TX call is disarmed. Stop and start Listen (or arm TX) to try again.
+
+| Line | Meaning |
+|---|---|
+| `tx-mic-reapply: ok` | the call switched to the new setting |
+| `tx-mic-reapply: reverted` | the new setting couldn't be opened; the previous one is back in use |
+| `tx-mic-reapply-lost` | no microphone could be opened; the call is listen-only, or Arm TX was disarmed |
+| `tx-mic-reapply-err` | why an attempt failed |
 
 ## Setting up
 
