@@ -41,6 +41,7 @@ See [Does HenWen need sudo?](Installation#does-henwen-need-sudo).
 
 - **Accounts with a callsign** get a direct call. If it falls back to the 1.x stream, the reason is in the journal: `journalctl -u HenWen2 | grep sip-`. See [[Listen and Transmit]].
 - **The call keeps reconnecting:** repeated `sip-ws-lost` / `sip-ws-recover` lines, especially from several listeners at the same second, usually mean a linked node sent app_rpt text that isn't valid UTF-8 (the DVSwitch bridge's DMR caller data, for example), and the browser closed its connection. Browser TX setup installs the `henwen-sip-ws` relay to clean that text. Check **Manager → TX Diagnostics → SIP WebSocket relay**; if it warns, run **Apply Browser TX Setup**, and if it fails, run `sudo systemctl restart henwen-sip-ws` and read `journalctl -u henwen-sip-ws`. Drops from a single listener only point to that listener's network instead.
+- **Android phone plays only through the earpiece:** open **Audio Sources** in the PTT bar and set **Mic device** to "Speakerphone". On Android the microphone device also picks the speaker, and the change applies to the live call. See [[Listen and Transmit]].
 - **No sound on the 1.x stream:** check that MixMonitor is loaded with `asterisk -rx "module show like mixmonitor"`. **Manager → RX Diagnostics** (Owner) checks the low-latency path.
 
 ## The TX button or PTT bar doesn't appear

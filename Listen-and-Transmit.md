@@ -22,6 +22,26 @@ AllStarLink plays no courtesy tone for a browser call, so HenWen plays one in th
 - **Choosing the tone:** the menu next to **Browser CT** offers Hornet, Beep, Double beep, Dual tone, Rising, Falling, Bee-boo, Chime, Low tone, Morse K and Morse R. Picking one plays it so you can hear it, and the choice is saved in that browser.
 - **Turning it off:** the **Browser CT** button in the PTT bar, next to **Audio Sources**, turns it off or on for that browser only. **Mute** also silences it, and it follows the volume slider and speaker picker.
 
+## Audio Sources
+
+The **Audio Sources** button in the PTT bar picks the microphone and speaker for this browser and lets you override echo cancellation, noise suppression and auto gain. **BT/Car Mic** next to it switches Android's Bluetooth or car microphone on or off. Both are saved in the browser.
+
+A change applies to the call that is up straight away, without hanging up. With no call up, it is used the next time you press Listen or arm TX.
+
+**Android phones: sound only from the earpiece.** On Android, Chrome picks the speaker from the microphone device, and the **Speaker (Listen)** list usually offers only "default". Open **Audio Sources** and set **Mic device** to:
+
+- **Speakerphone** for the loudspeaker;
+- **Headset earpiece** to hold the phone to your ear;
+- **Bluetooth headset** for a paired headset.
+
+Each change is logged to the journal:
+
+```
+journalctl -u HenWen2 | grep tx-mic-reapply
+```
+
+`tx-mic-reapply: ok` means the call switched. `tx-mic-reapply-err` means the phone refused the new microphone. Stop and start Listen to try again.
+
 ## Setting up
 
 Browser audio needs three things, set up once.
