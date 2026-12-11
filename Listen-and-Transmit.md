@@ -86,7 +86,7 @@ These accounts keep the 1.x Listen and Arm TX:
 
 ## Listen-only accounts
 
-A listen-only account with a callsign gets the direct call too, but the call can't transmit. Its Asterisk context runs AllStarLink's monitor mode (`Rpt(<node>,Pm,<CALLSIGN>)`), which ignores the PTT digits, so the account's SIP login can't key the node from the kiosk or from any other SIP client. The kiosk doesn't ask for the microphone and shows no PTT bar. Listen-only calls keep working during a node lockout.
+A listen-only account with a callsign gets the direct call too, but the call can't transmit. Its Asterisk context runs AllStarLink's monitor mode (`Rpt(<node>,Pm,<CALLSIGN>)`), which ignores the PTT digits, so the account's SIP login can't key the node from the kiosk or from any other SIP client. The kiosk doesn't ask for the microphone and shows neither Arm TX nor the PTT bar, and the Space bar does nothing. The same goes for guests. Listen-only calls keep working during a node lockout.
 
 Switching an account to or from listen-only (or changing its role) ends its live call, and the kiosk reconnects in the new mode. Turning listen-only on also changes the account's SIP secret.
 
