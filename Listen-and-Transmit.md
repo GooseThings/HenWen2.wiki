@@ -81,6 +81,29 @@ So far every connection has worked on STUN alone. TURN is only considered if `si
 These accounts keep the 1.x Listen and Arm TX:
 
 - accounts with no callsign;
-- listen-only accounts (enforcing listen-only inside a call is still to come);
-- non-owners while a node lockout is active;
+- non-owners who can transmit, while a node lockout is active;
 - every account, until the owner has run the setup in [[Per-user SIP Setup]].
+
+## Listen-only accounts
+
+A listen-only account with a callsign gets the direct call too, but the call can't transmit. Its Asterisk context runs AllStarLink's monitor mode (`Rpt(<node>,Pm,<CALLSIGN>)`), which ignores the PTT digits, so the account's SIP login can't key the node from the kiosk or from any other SIP client. The kiosk doesn't ask for the microphone and shows no PTT bar. Listen-only calls keep working during a node lockout.
+
+Switching an account to or from listen-only (or changing its role) ends its live call, and the kiosk reconnects in the new mode. Turning listen-only on also changes the account's SIP secret.
+
+HenWen only hands out a listen-only login after checking that Asterisk has actually loaded the monitor-mode context. If an Asterisk reload failed, the account gets the standard stream until a reload succeeds, and HenWen retries the reload itself, at most once a minute:
+
+```
+journalctl -u HenWen2 | grep "withholding the SIP credential"
+```
+
+## Guest listening
+
+The owner can let visitors who aren't logged in press **Listen**: **Manager → TX Diagnostics → Guest Listening**, off by default. It needs the setup in [[Per-user SIP Setup]] and HTTPS.
+
+- Every guest is a listen-only call (monitor mode) on one shared SIP login, so guests can't transmit.
+- **At most … guests at once** caps how many guest calls the node carries (default 5, up to 50). A guest over the cap sees "Guest listening is full right now".
+- A visitor can ask for a guest login 30 times a minute.
+- Guests have no standard stream to fall back on, because that needs a login. If the call can't connect, Listen stops and says so.
+- Turning guest listening off changes the shared secret and hangs up every guest. If Manager warns that Asterisk may still accept guest calls, save Off again to retry.
+
+Guests show up in Connected Nodes; see [[Connected Nodes and Listeners]].

@@ -65,7 +65,7 @@ Set these in **Manager → User Management**:
 
 - **Callsign:** gives the account its own SIP login, so Listen becomes a direct call into the node. See [[Per-user SIP Setup]].
 - **Restrict disconnect** (User accounts): the account can listen, transmit and make the first connection, but can never disconnect a node. The kiosk shows a locked disconnect button. This is checked on the server against the account's current setting.
-- **Listen only (no RF)** (User accounts): for unlicensed users. The account can connect and disconnect nodes like any User account, but never transmit.
+- **Listen only (no RF)** (User accounts): for unlicensed users. The account can connect and disconnect nodes like any User account, but never transmit. With a callsign, its Listen is a direct call that Asterisk itself keeps from transmitting; see [[Listen and Transmit]].
 - **Can record:** shows the Record button and **My Recordings**. This flag is never implied by a role, the Owner included. See [[Recording]].
 - **Favorites:** a list of nodes for quick connecting from the kiosk.
 

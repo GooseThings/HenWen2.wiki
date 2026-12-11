@@ -6,6 +6,7 @@ Every listener is a real app_rpt link, named by callsign.
 
 - `rpt lstats <node>`. The PEER column is blank, because a SIP call has no IAX peer address.
 - The kiosk's **Connected Nodes** list. The row shows the callsign, with **`<node> HenWen User`** where a node's location would normally be.
+- Guests (see [[Listen and Transmit]]) all share one link named after the node's callsign, such as `WE8CHZ-LISTENER`, shown as **`<node> HenWen Guest`**. Each guest adds another link with that name.
 - The link list your node sends to its peers and to stats.allstarlink.org.
 
 Listener rows don't count as node connections:
@@ -20,7 +21,7 @@ When a listener links, the node itself says nothing as long as its telemetry is 
 
 ## Keyed light
 
-A listener's row lights up while they hold PTT, and their key-ups are counted like a node's. app_rpt doesn't report a listener as keyed, so HenWen follows the `*99` (key) and `#` (unkey) presses Asterisk receives on each call. Every press is logged with the callsign:
+A listener's row lights up while they hold PTT (never for a listen-only account or a guest, which can't transmit), and their key-ups are counted like a node's. app_rpt doesn't report a listener as keyed, so HenWen follows the `*99` (key) and `#` (unkey) presses Asterisk receives on each call. Every press is logged with the callsign:
 
 ```
 journalctl -u HenWen2 | grep SIP-KEY
@@ -35,6 +36,8 @@ The light follows those presses, not the transmitter. A talking listener also co
 The owner, superusers and admins can press the **X** on a listener's row. HenWen hangs up that account's call, and for 60 seconds the listener's kiosk stops instead of reconnecting. The listener sees "An admin disconnected your audio". For other roles the X shows a lock.
 
 Pressing the X on **your own** row is how you move from one computer to another. The browser that was listening stops with "You disconnected your own audio", and you can press Listen on either computer at once, with no 60-second wait. Kiosk pages that were open before the update need a reload first.
+
+The **X** on the guest row hangs up **every** guest at once and holds all of them off for 60 seconds, since they share one login. To stop guests for good, turn guest listening off.
 
 The 60-second hold only affects HenWen's own kiosk. To keep an account out for good, clear its callsign in **Manager → User Management**, which revokes its SIP login.
 
