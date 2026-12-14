@@ -5,6 +5,7 @@
 - [Commissioning a new install](#commissioning-a-new-install)
 - [Does HenWen need sudo?](#does-henwen-need-sudo)
 - [Updating HenWen](#updating-henwen)
+- [Repairing or removing HenWen](#repairing-or-removing-henwen)
 
 ---
 
@@ -14,7 +15,7 @@
 - **Debian 13 (Trixie)** for editing node settings in a browser. HenWen 2.0 hands node settings to AllStarLink's ASL Web UI, which needs Debian 13. See [[Running with the ASL Web UI]].
 - **Python 3** with the `venv` module.
 - **Root access** for the one-time setup scripts.
-- **`ffmpeg`** (`sudo apt install ffmpeg`) for Announcement and Node ID uploads, recording, the 1.x Listen stream and the Stream Relay.
+- **`git`** and **`ffmpeg`**. The installer offers to install them if they're missing. `ffmpeg` is used for Announcement and Node ID uploads, recording, the 1.x Listen stream and the Stream Relay.
 - **`piper-tts`** for text-to-speech Announcements. It is installed into the virtual environment from `requirements.txt`; there is no separate apt step.
 - **`sudo`** is recommended, not required. See [Does HenWen need sudo?](#does-henwen-need-sudo)
 
@@ -26,9 +27,23 @@ In 2.0, every listener is a call into the node, so audio cost now grows with the
 
 ## Installing
 
-**There is no 2.0 installer yet.** `scripts/install.sh` in this repository still installs the 1.x layout (`/opt/HenWen`, a `HenWen` service), and an installer and 1.x → 2.0 migration are planned for Phase 6 (see [[Status]]).
+Set up AllStarLink 3 and your node first (for example with `sudo asl-menu`). Then, on the node:
 
-The production node runs 2.0 as a git checkout at `/opt/HenWen2` under a `HenWen2` systemd service. Everything below describes that layout.
+```bash
+git clone https://github.com/GooseThings/HenWen2.git
+cd HenWen2
+sudo bash scripts/install.sh
+```
+
+The installer:
+
+- checks the machine first, and stops without changing anything if HenWen 1.x or 2.0 is already installed, if `/opt/HenWen2` is left over from an earlier attempt, or if AllStarLink 3 isn't there. Each refusal says what to do instead.
+- installs HenWen as a git checkout at `/opt/HenWen2`, so **Launch Updater** can update it. The folder is owned by root; the service runs as `asterisk` and only reads it.
+- creates the `HenWen2` service with its own database, `/etc/asterisk/henwen2.db`, and a random secret key.
+- sets up the AMI user, the sudo rule and the firewall port, and Apache where it's installed.
+- waits until HenWen actually answers, then prints the address to open. If HenWen doesn't come up, it prints the last log lines instead.
+
+**HenWen 1.x is installed?** 2.0 can't upgrade it yet; a migration is planned for Phase 6 (see [[Status]]). To replace 1.x with a fresh 2.0, remove 1.x first with `sudo bash /opt/HenWen/scripts/uninstall.sh --keep-data`, then run the installer. 2.0 starts with an empty database, so you create a new Owner. The 1.x database is left untouched.
 
 ---
 
@@ -36,7 +51,11 @@ The production node runs 2.0 as a git checkout at `/opt/HenWen2` under a `HenWen
 
 ### 1. Create the owner account
 
-Open `http://YOUR_NODE_IP:5000` in a browser. Until an account exists, every page sends you to **Create Account**. The first account is the **Owner**. Set a strong password: it is stored only as a salted hash and cannot be recovered.
+Open the address the installer printed (for example `http://YOUR_NODE_IP:5000`). Until an account exists, every page sends you to **Create the Owner account**. **Do this straight away:** whoever opens the page first becomes the Owner. Usernames are 2 to 32 letters, digits, `.`, `_` or `-`. The password needs at least 8 characters, and passwords known from data breaches are refused. It's stored only as a salted hash and can't be recovered.
+
+After that, the Manager dashboard shows a **Getting Started** checklist for the Owner and Superusers. It marks each step below as done or not, says which are required and which are optional, and links to the page or gives the command for each. **Check again** refreshes it; **Hide** shrinks it to one line.
+
+If the page instead says **HenWen can't open its database**, the `asterisk` user can't write `/etc/asterisk`. Fix the folder's ownership, then `sudo systemctl restart HenWen2`.
 
 ### 2. Give HenWen its own AMI user
 
@@ -136,3 +155,23 @@ sudo systemctl restart HenWen2
 Afterwards, run **Manager → AMI Diagnostics** and hard-refresh the browser (Ctrl-Shift-R).
 
 See [Releases](https://github.com/GooseThings/HenWen2/releases) and [CHANGELOG.md](https://github.com/GooseThings/HenWen2/blob/main/CHANGELOG.md) for what changed.
+
+---
+
+## Repairing or removing HenWen
+
+To redo the system steps (packages, folders, permissions, the sudo rule, the AMI user) without touching HenWen's code, service settings or accounts:
+
+```bash
+sudo bash /opt/HenWen2/scripts/install.sh --reinstall
+```
+
+To remove HenWen:
+
+```bash
+sudo bash /opt/HenWen2/scripts/uninstall.sh              # asks whether to delete accounts and data
+sudo bash /opt/HenWen2/scripts/uninstall.sh --purge      # delete them, no prompt
+sudo bash /opt/HenWen2/scripts/uninstall.sh --keep-data  # keep them, no prompt
+```
+
+It removes the service, `/opt/HenWen2`, the SIP WebSocket relay, the sudo rule and the journald cap. It leaves `rpt.conf`, Apache vhosts and certificates, and any HenWen 1.x install alone. If you used browser transmit, run `sudo bash /opt/HenWen2/setup/browser-tx/rollback.sh` first to remove its Asterisk endpoint.
