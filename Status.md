@@ -22,4 +22,4 @@ The full plan and the reasons behind each decision are in [`docs/HENWEN2-PLAYBOO
 | — | Recognize listeners by their live call, not their name | Next |
 | 4 | Recording and stream relay from the on-air mix | Planned |
 | 5 | Remove the 1.x audio pipeline (listen-only enforcement landed early, PR #62) | Planned |
-| 6 | Load testing, session cap, TURN, 1.x → 2.0 migration and installer | Planned |
+| 6 | Load testing, session cap, TURN, 1.x → 2.0 migration | Planned (the fresh-install installer is done) |

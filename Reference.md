@@ -106,7 +106,7 @@ HenWen2/
 │   ├── ami-setup.sh       creates HenWen's [henwen] AMI user
 │   ├── rotate_secret_key.sh, update_service_ports.sh, asl-asterisk-update.sh
 │   ├── apache-common.sh   shared Apache helpers for the setup scripts
-│   └── install.sh, uninstall.sh   still the 1.x installer (Phase 6)
+│   └── install.sh, install-preflight.sh, uninstall.sh   the 2.0 installer and uninstaller
 ├── setup/                 one-time Asterisk/Apache setup, each with apply.sh, rollback.sh, README
 │   ├── browser-tx/        HTTPS (setup-https.sh), WebRTC endpoint, check-ports.sh
 │   ├── sip-users/         per-user SIP includes, check-register.py
