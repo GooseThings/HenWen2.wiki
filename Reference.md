@@ -114,7 +114,7 @@ HenWen2/
 │   ├── dvswitch/          DMR bridge
 │   ├── ws-audio/          1.x low-latency Listen proxy
 │   └── audiosocket-tap/   1.x low-latency audio tap
-├── systemd/HenWen.service unit template (1.x-named until Phase 6)
+├── systemd/HenWen2.service unit template install.sh installs
 ├── docs/                  design notes, the 2.0 playbook, images
 ├── tests/                 pytest suite
 ├── requirements.txt, requirements-dev.txt
