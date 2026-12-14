@@ -23,7 +23,7 @@ The Status Board (the kiosk) is at `/` (also `/status`). Anyone can view it with
   - **APRS:** stations near the node. It needs a callsign saved once under **Manager → Kiosk Settings**.
   - **ISS:** the station's position and upcoming passes.
 - **Latest Activity, Favorites, Chat, Meshtastic:** the rest of the board.
-- **Weather bar:** a weather bar with grayline and moon phase, and a net reminder bar driven by **Net Schedule**.
+- **Weather bar:** a weather bar with grayline and moon phase, and a net reminder bar driven by **Net Schedule**. A net can name a node number (digits only, or left blank); its reminder then connects to that node when clicked.
 - **Parrot mode warning:** while parrot mode is on for a node (DTMF `cop 21`, or `parrot = 1` in rpt.conf), a yellow bar tells everyone that anything they transmit is played back over the air. It's on the Accessible View too. See [Parrot mode](#parrot-mode) below.
 
 **Layout.** On desktop, **Edit Layout** lets you drag, resize, collapse or hide panels. Dropping a panel on the dashboard's outer edge makes a new column or row. The layout is saved per browser. Phones use a fixed stacked layout.
@@ -57,6 +57,10 @@ Accounts are managed under **Manager → User Management**. There are four roles
 | The one-time setup buttons (browser TX, per-user SIP, low-latency audio) | | | | ✓ |
 
 A User account may hold only one connection at a time. Every account that exists was created by an Admin or above, so any account can transmit unless it is marked **Listen only** (below).
+
+**Changing a role takes effect at once.** Saving a new role signs that person out everywhere they are logged in, so a demoted account can't keep using its old powers in a session that was already open. They sign in again with the new role. Changing your own role keeps you signed in, with the new role.
+
+**There is always an Owner.** The last Owner account can't be demoted or deleted ("Cannot change the last owner account."). Promote another account to Owner first. Without this, a node with no Owner and no Superuser would show the first-run **Create Account** screen to any visitor.
 
 ---
 
